@@ -66,13 +66,17 @@ const SITE = {
   /* ---------- KO'NIKMALAR ---------- */
   skills: [
     { group: { uz: "Dasturlash tillari", en: "Languages", ru: "Языки программирования" },
-      items: ["Python", "C++", "C++/CLI", "JavaScript", "HTML", "CSS", "SQL"] },
+      items: ["Python", "C++", "C++/CLI", "TypeScript", "JavaScript", "HTML", "CSS", "SQL"] },
     { group: { uz: "Sun'iy intellekt", en: "AI", ru: "Искусственный интеллект" },
       items: ["Prompt engineering", "LLM API (Gemini)", "AI agents", "Text-to-speech", "Machine learning"] },
+    { group: { uz: "Veb ishlab chiqish", en: "Web development", ru: "Веб-разработка" },
+      items: ["Next.js", "React", "Tailwind CSS", "Node.js", "Server-side rendering", "REST API", "Responsive design"] },
+    { group: { uz: "Ma'lumotlar bazalari", en: "Databases", ru: "Базы данных" },
+      items: ["MySQL", "SQL Server", "Cloudflare D1", "SQL migrations", "Indexing", "Parameterized queries"] },
     { group: { uz: "Informatika asoslari", en: "CS fundamentals", ru: "Основы информатики" },
       items: ["Data Structures & Algorithms", "OOP", "Discrete math", "Databases"] },
     { group: { uz: "Vositalar", en: "Tools", ru: "Инструменты" },
-      items: ["Git", "GitHub Actions", "Cloudflare Workers", "ffmpeg", "SQL Server", "VS Code", "Visual Studio"] }
+      items: ["Git", "GitHub Actions", "Cloudflare Workers", "ffmpeg", "Vercel", "VS Code", "Visual Studio"] }
   ],
 
   /* ---------- LOYIHALAR ----------
@@ -129,6 +133,57 @@ const SITE = {
       tech: ["Python", "Gemini API", "Gemini TTS", "torchaudio", "ffmpeg", "GitHub Actions", "Cloudflare Workers", "Telegram Bot API", "Instagram Graph API"],
       github: "",
       demo: "https://t.me/xorijdaoqish_uz"
+    },
+    {
+      title: { uz: "AvtoSalon — sayt va admin panel", en: "AvtoSalon — website and admin panel", ru: "AvtoSalon — сайт и админ-панель" },
+      featured: true,
+      status: "progress",
+      context: {
+        uz: "Shaxsiy loyiha · Noyabr — Dekabr 2026 · Mavjud MySQL bazasi uchun to'liq veb-yechim",
+        en: "Personal project · Nov — Dec 2026 · A full web layer for an existing MySQL database",
+        ru: "Личный проект · ноябрь — декабрь 2026 · полноценный веб-слой для существующей базы MySQL"
+      },
+      desc: {
+        uz: "Avtosalon uchun ikki qismdan iborat veb-yechim: xaridorlar uchun ochiq sayt va xodimlar uchun yopiq admin panel. Ikkalasi bitta mavjud MySQL bazasi bilan ishlaydi — baza qaytadan yozilmadi, migratsiyalar orqali kengaytirildi. Mijoz katalogdan avtomobil tanlaydi, kreditni hisoblaydi va ariza qoldiradi; menejer o'sha arizani admin panelda ko'radi.",
+        en: "A two-part web solution for a car dealership: a public site for buyers and a private admin panel for staff. Both run on one existing MySQL database, which was extended through migrations instead of being rebuilt. A visitor browses the catalogue, works out a monthly payment and leaves a request; a manager picks that request up in the admin panel.",
+        ru: "Веб-решение из двух частей для автосалона: публичный сайт для покупателей и закрытая админ-панель для сотрудников. Обе части работают с одной существующей базой MySQL — её не переписывали, а расширили миграциями. Посетитель выбирает автомобиль в каталоге, рассчитывает кредит и оставляет заявку, а менеджер видит её в админ-панели."
+      },
+      highlights: [
+        { uz: "Katalog: marka va model, narx hamda yil oralig'i, yoqilg'i turi va uzatmalar qutisi bo'yicha filtr; to'rt xil saralash va sahifalash. Tanlangan filtrlar manzilda saqlanadi, shuning uchun qidiruv natijasini havola qilib yuborish mumkin.",
+          en: "Catalogue: filters by make and model, price and year range, fuel type and transmission, with four sort orders and pagination. Filters live in the URL, so a search result can be shared as a link.",
+          ru: "Каталог: фильтры по марке и модели, диапазону цены и года, типу топлива и коробке передач, четыре варианта сортировки и постраничный вывод. Фильтры хранятся в адресе, поэтому результат поиска можно отправить ссылкой." },
+        { uz: "Kredit kalkulyatori: annuitet formulasi bo'yicha oylik to'lov. Narx, boshlang'ich to'lov, muddat va yillik foiz surgichlari — oylik to'lov, jami summa va ortiqcha to'lov darhol qayta hisoblanadi.",
+          en: "Credit calculator: a monthly payment on the annuity formula. Sliders for price, down payment, term and annual rate recompute the payment, the total and the overpayment as you drag them.",
+          ru: "Кредитный калькулятор: ежемесячный платёж по аннуитетной формуле. Ползунки цены, первоначального взноса, срока и ставки сразу пересчитывают платёж, итоговую сумму и переплату." },
+        { uz: "Ariza formasi: har bir avtomobil sahifasida test-drayv, qo'ng'iroq yoki kredit uchun ariza qoldirish mumkin. Ma'lumotlar server tomonida Zod bilan tekshiriladi va to'g'ridan-to'g'ri admin panelga tushadi.",
+          en: "Request form: a test drive, a callback or a credit request on every car page. Input is validated with Zod on the server and lands straight in the admin panel.",
+          ru: "Форма заявки: тест-драйв, обратный звонок или кредит на странице каждого автомобиля. Данные проверяются на сервере через Zod и сразу попадают в админ-панель." },
+        { uz: "Admin panel: boshqaruv panelida sotuvdagi avtomobillar, bu oygi sotuvlar, yangi arizalar va jami tushum, shuningdek oxirgi olti oy sotuvlari diagrammasi. Alohida bo'limlarda avtomobillar va ularning rasmlari, arizalar, sotuvlar, marka va modellar boshqariladi.",
+          en: "Admin panel: a dashboard with cars in stock, this month's sales, new requests and total revenue, plus a six-month sales chart. Separate sections manage cars and their photos, requests, sales, makes and models.",
+          ru: "Админ-панель: дашборд с автомобилями в наличии, продажами за месяц, новыми заявками и общей выручкой, плюс график продаж за полгода. Отдельные разделы — автомобили и их фотографии, заявки, продажи, марки и модели." },
+        { uz: "Ikki rol: menejer avtomobil qo'shadi va arizalar bilan ishlaydi, admin esa qo'shimcha ravishda yozuvlarni o'chirish hamda marka va model qo'shish huquqiga ega.",
+          en: "Two roles: a manager adds cars and handles requests, while an admin can also delete records and add makes and models.",
+          ru: "Две роли: менеджер добавляет автомобили и работает с заявками, администратор дополнительно может удалять записи и добавлять марки и модели." },
+        { uz: "Xavfsizlik: parollar bcrypt bilan saqlanadi, sessiya imzolangan JWT cookie'da yuradi va production'da faqat HTTPS orqali uzatiladi, barcha SQL so'rovlar parametrlangan.",
+          en: "Security: passwords are hashed with bcrypt, the session travels in a signed JWT cookie that is HTTPS-only in production, and every SQL query is parameterized.",
+          ru: "Безопасность: пароли хранятся с bcrypt, сессия передаётся в подписанной JWT-куке, которая в production уходит только по HTTPS, все SQL-запросы параметризованы." },
+        { uz: "Mavjud baza buzilmadi: raqamlangan SQL migratsiyalar eski jadvallarga ustun va indeks qo'shdi, rasmlar, arizalar va foydalanuvchilar uchun yangi jadvallar yaratdi — hech qanday ma'lumot o'chirilmadi.",
+          en: "The existing database stayed intact: numbered SQL migrations added columns and indexes to the old tables and created new ones for photos, requests and users, without dropping any data.",
+          ru: "Существующая база не пострадала: нумерованные SQL-миграции добавили столбцы и индексы к старым таблицам и создали новые — для фотографий, заявок и пользователей, ничего не удаляя." }
+      ],
+      images: [
+        { src: "images/avtosalon/bosh.webp",
+          alt: { uz: "Bosh sahifa: hero bo'limi va tezkor qidiruv formasi", en: "Home page: hero section and quick search form", ru: "Главная страница: первый экран и форма быстрого поиска" } },
+        { src: "images/avtosalon/katalog.webp",
+          alt: { uz: "Katalog: chap tomonda filtrlar, o'ngda avtomobillar ro'yxati", en: "Catalogue: filters on the left, the car grid on the right", ru: "Каталог: фильтры слева, список автомобилей справа" } },
+        { src: "images/avtosalon/avtomobil.webp",
+          alt: { uz: "Avtomobil sahifasi: texnik xususiyatlar jadvali va ariza formasi", en: "Car page: specification table and request form", ru: "Страница автомобиля: таблица характеристик и форма заявки" } },
+        { src: "images/avtosalon/kredit.webp",
+          alt: { uz: "Kredit kalkulyatori: surgichlar va oylik to'lov natijasi", en: "Credit calculator: sliders and the monthly payment", ru: "Кредитный калькулятор: ползунки и ежемесячный платёж" } }
+      ],
+      tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "MySQL", "Zod", "JWT", "bcrypt"],
+      github: "",
+      demo: ""
     },
     {
       title: "PurchaseManagerUZ",
@@ -250,6 +305,7 @@ const SITE = {
       nav: { about: "Men haqimda", skills: "Ko'nikmalar", projects: "Loyihalar", education: "Ta'lim", certificates: "Sertifikatlar", contact: "Aloqa", feedback: "Fikr" },
       theme: { light: "Kunduzgi rejim", dark: "Tungi rejim" },
       more: "Ko'proq ko'rsatish", less: "Kamroq ko'rsatish",
+      skip: "Asosiy qismga o'tish",
       hero: {
         eyebrow: "Sun'iy intellekt talabasi · TATU · Toshkent",
         lead: "Dasturiy ta'minot va sun'iy intellekt bilan shug'ullanaman. Bu yerda loyihalarim, bilimlarim va erishgan natijalarim jamlangan.",
@@ -288,6 +344,7 @@ const SITE = {
       nav: { about: "About", skills: "Skills", projects: "Projects", education: "Education", certificates: "Certificates", contact: "Contact", feedback: "Feedback" },
       theme: { light: "Light mode", dark: "Dark mode" },
       more: "Show more", less: "Show less",
+      skip: "Skip to content",
       hero: {
         eyebrow: "AI student · TATU · Tashkent",
         lead: "I work on software and artificial intelligence. This is where I keep my projects, skills and results.",
@@ -326,6 +383,7 @@ const SITE = {
       nav: { about: "Обо мне", skills: "Навыки", projects: "Проекты", education: "Образование", certificates: "Сертификаты", contact: "Контакты", feedback: "Отзыв" },
       theme: { light: "Светлая тема", dark: "Тёмная тема" },
       more: "Показать больше", less: "Свернуть",
+      skip: "Перейти к содержимому",
       hero: {
         eyebrow: "Студент направления ИИ · ТУИТ · Ташкент",
         lead: "Занимаюсь разработкой программ и искусственным интеллектом. Здесь собраны мои проекты, навыки и результаты.",

@@ -15,7 +15,9 @@ U web dasturlashda boshlang'ich darajada: kodni Claude yozadi, egasi dizayn va f
 | `style.css` | Dizayn tokenlari (`:root` — tungi, `[data-theme="light"]` — kunduzgi) |
 | `script.js` | Render, til (UZ/EN/RU), mavzu, "Ko'proq/Kamroq", feedback |
 | `data.js` | **Barcha kontent**: loyihalar, ta'lim, sertifikatlar, aloqa, interfeys matnlari |
-| `images/` | Skrinshotlar (webp) |
+| `images/` | Loyiha skrinshotlari (webp) va `og.png` — ulashish kartochkasi |
+| `favicon.svg`, `apple-touch-icon.png` | Brauzer va telefon belgisi |
+| `robots.txt`, `sitemap.xml` | Qidiruv tizimlari uchun |
 
 Framework yo'q, build yo'q: oddiy statik HTML/CSS/JS. Lokal ko'rish uchun `index.html` ni brauzerda ochish kifoya.
 
@@ -28,14 +30,32 @@ Framework yo'q, build yo'q: oddiy statik HTML/CSS/JS. Lokal ko'rish uchun `index
 - PurchaseManagerUZ kodi ochiq qilinmaydi (kurs ishi, 3 kishilik jamoa) — faqat tavsif va skrinshotlar.
 - O'zgarishdan keyin telefon kengligida (375px) gorizontal scroll yo'qligini va ikkala mavzuni tekshirish.
 
-## Holat (2026-yil dekabr)
+## Holat (2026-yil 10-dekabr)
 - Bo'limlar: Hero, Men haqimda, Ko'nikmalar, Loyihalar, Ta'lim, Sertifikatlar, Yutuqlar (bo'sh — yashirin), Aloqa, Fikr qoldirish.
+- Loyihalar (shu tartibda): AI agent, AvtoSalon, PurchaseManagerUZ, Shaxsiy sayt.
+- **AvtoSalon** (`D:\Avtosalon(web)`, Next.js 16 + MySQL) qo'shildi: `featured: true`, 4 ta skrinshot
+  `images/avtosalon/` da. Skrinshotlar headless Chrome bilan olingan (`--window-size=1440,900`),
+  Next.js dev belgisi chap pastdan o'chirilgan, 1100px enggacha kichraytirilib webp'ga o'girilgan.
+  Admin panel skrinshoti yo'q — kirish uchun login/parol kerak.
+- Ko'nikmalar olti guruh: tillar, AI, veb, ma'lumotlar bazalari, informatika asoslari, vositalar.
+  Guruh ichidagi elementlar tarjima qilinmaydi, shuning uchun ular inglizcha/xalqaro atamalar bo'lishi kerak.
+- SEO va ulashish: canonical, Open Graph va Twitter kartochkasi, JSON-LD (Person), `robots.txt`,
+  `sitemap.xml`, favicon va apple-touch-icon. `og.png` 1200×630 — sayt ranglarida, headless Chrome bilan yasalgan.
+- Qulaylik: Tab bosilganda chiqadigan "Asosiy qismga o'tish" havolasi, navbarda joriy bo'lim
+  ostiga chiziq (IntersectionObserver), bo'limlar ekranga kirganda silliq chiqishi.
+  Ikkala effekt ham faqat JS orqali qo'shiladi va `prefers-reduced-motion` ni hurmat qiladi.
 - Feedback: "Yuborish" → FormSubmit orqali egasining Gmail'iga. "Telegram orqali yozish" → `t.me/murodulla_xamidullayevich?text=...`.
   Telegram bot (`SITE.feedbackApi`) egasi tomonidan bekor qilingan, bo'sh turadi.
 - AI agent kartochkasi `featured: false`: `images/ai-agent/{fact,subtitles,tip}.webp` hali repoga yuklanmagan.
   Yuklangach `featured: true` qilinadi (tik/portret galereya tayyor).
 - CV tugmasi "tez orada" holatida — PDF tayyor bo'lsa ulanadi.
-- Keyingi g'oyalar: CV PDF, yangi sertifikatlar va yutuqlar, AI agent rasmlari.
+- Keyingi g'oyalar: "weekly routine" loyihasi (egasidan ma'lumot kutilmoqda), AvtoSalon admin panel
+  skrinshoti, Apartment Manager Bot (`D:\A.Manager_bot`) kartochkasi, CV PDF, AI agent rasmlari.
+
+## Lokal ko'rish
+`D:\Projects\.claude\launch.json` da ikki server bor: `site` (bu sayt, 5500-port,
+`py -m http.server`) va `avtosalon` (3000-port). Oddiy `index.html` ni ochish ham ishlaydi,
+lekin `fetch` va manzil bilan bog'liq narsalarni tekshirish uchun server afzal.
 
 ## Bog'liq loyiha
 AI agent ("Xorijda o'qish" video agenti) — `D:\Projects\AI_agent`, alohida repo. Saytdagi tavsif o'sha loyihaning CLAUDE.md'iga asoslangan.

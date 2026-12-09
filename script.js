@@ -375,4 +375,54 @@ document.querySelectorAll(".lang button").forEach((b) => {
   });
 });
 
+/* ---------- Navbarda joriy bo'lim ----------
+   Ekranda ko'rinib turgan bo'limning havolasi ostiga chiziq chiziladi.   */
+function watchSections() {
+  if (!("IntersectionObserver" in window)) return;
+  const pairs = [];                       // [bo'lim, havola] — hujjatdagi tartibda
+  document.querySelectorAll(".nav-links a[href^='#']").forEach((a) => {
+    const sec = document.getElementById(a.getAttribute("href").slice(1));
+    if (sec) pairs.push([sec, a]);
+  });
+  if (!pairs.length) return;
+
+  const visible = new Set();
+  const mark = () => {
+    const best = pairs.find(([sec]) => visible.has(sec));
+    pairs.forEach(([, a]) => {
+      if (best && a === best[1]) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+    });
+    mark();
+  }, { rootMargin: "-96px 0px -55% 0px" });
+
+  pairs.forEach(([sec]) => io.observe(sec));
+}
+
+/* ---------- Bo'limlar silliq chiqishi ----------
+   Klass faqat shu yerda qo'shiladi: JS ishlamasa, matn baribir ko'rinadi.  */
+function revealSections() {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      obs.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+
+  document.querySelectorAll("main .section").forEach((n) => {
+    n.classList.add("reveal");
+    io.observe(n);
+  });
+}
+
 renderAll();
+watchSections();
+revealSections();

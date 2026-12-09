@@ -643,3 +643,54 @@ h3 {
 @media (min-width: 900px) {
   .project:not(.featured) .highlights ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
 }
+
+/* ============================================================
+   QO'SHIMCHALAR: klaviatura, navbar holati, silliq chiqish
+   ============================================================ */
+
+/* Klaviatura bilan yuradiganlar uchun: Tab bosilganda chiqadi */
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transform: translateY(-200%);
+  transition: transform .15s ease;
+}
+.skip:focus-visible { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .skip { transition: none; } }
+
+/* Navbarda hozir ko'rinib turgan bo'lim belgilanadi */
+.nav-links a { position: relative; }
+.nav-links a[aria-current="true"] { color: var(--fg); }
+.nav-links a[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Bo'limlar ekranga kirganda silliq paydo bo'ladi.
+   Klass JS tomonidan qo'shiladi: JS ishlamasa, hamma narsa ko'rinib turadi. */
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .55s ease, transform .55s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; }
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
