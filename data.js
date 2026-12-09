@@ -28,7 +28,7 @@ const SITE = {
   feedbackEmail: "murodullaxamidullayevich@gmail.com",
 
   /* Ro'yxatlarda dastlab nechta element ko'rinadi ("Ko'proq ko'rsatish" gacha) */
-  limits: { highlights: 3, certificates: 4, education: 3 },
+  limits: { certificates: 4, education: 3 },
 
   /* ---------- HERO TERMINALI ---------- */
   terminal: {
@@ -94,6 +94,11 @@ const SITE = {
         en: "Personal project · Nov 2026 — present · Telegram: @xorijdaoqish_uz",
         ru: "Личный проект · ноябрь 2026 — сейчас · Telegram: @xorijdaoqish_uz"
       },
+      short: {
+        uz: "Har kuni xorijda o'qish haqida o'zbekcha video yasaydigan agent: mavzuni o'zi tanlaydi, faktlarni rasmiy manbalardan tekshiradi va tasdiqdan keyin kanalga o'zi joylaydi.",
+        en: "An agent that makes a short Uzbek video about studying abroad every day: it picks the topic, checks the facts against official sources and publishes to the channel once I approve it.",
+        ru: "Агент, который каждый день делает короткое видео на узбекском об учёбе за рубежом: сам выбирает тему, проверяет факты по официальным источникам и после моего одобрения публикует его в канале."
+      },
       desc: {
         uz: "Chet elda o'qish (grantlar, stipendiyalar, qabul talablari) haqida o'zbek tilida qisqa videolar yasaydigan avtomatik agent. Har kuni o'zi mavzu tanlaydi, faktlarni rasmiy manbalardan tekshiradi, ssenariy yozadi, ovoz beradi, montaj qiladi va tasdiqlash uchun menga Telegram'da yuboradi. ✅ bossam, kanalga o'zi joylaydi.",
         en: "An automated agent that makes short Uzbek-language videos about studying abroad: grants, scholarships and admission rules. Every day it picks a topic, checks facts against official sources, writes a script, voices it, edits the video and sends it to me on Telegram for approval. When I tap ✅, it publishes to the channel itself.",
@@ -143,6 +148,11 @@ const SITE = {
         en: "Personal project · Nov — Dec 2026 · A full web layer for an existing MySQL database",
         ru: "Личный проект · ноябрь — декабрь 2026 · полноценный веб-слой для существующей базы MySQL"
       },
+      short: {
+        uz: "Avtosalon uchun ochiq sayt va yopiq admin panel: katalog, kredit kalkulyatori va arizalar — mavjud MySQL bazasi ustiga qurilgan.",
+        en: "A public site and a private admin panel for a car dealership: catalogue, credit calculator and requests, built on top of an existing MySQL database.",
+        ru: "Публичный сайт и закрытая админ-панель для автосалона: каталог, кредитный калькулятор и заявки — поверх существующей базы MySQL."
+      },
       desc: {
         uz: "Avtosalon uchun ikki qismdan iborat veb-yechim: xaridorlar uchun ochiq sayt va xodimlar uchun yopiq admin panel. Ikkalasi bitta mavjud MySQL bazasi bilan ishlaydi — baza qaytadan yozilmadi, migratsiyalar orqali kengaytirildi. Mijoz katalogdan avtomobil tanlaydi, kreditni hisoblaydi va ariza qoldiradi; menejer o'sha arizani admin panelda ko'radi.",
         en: "A two-part web solution for a car dealership: a public site for buyers and a private admin panel for staff. Both run on one existing MySQL database, which was extended through migrations instead of being rebuilt. A visitor browses the catalogue, works out a monthly payment and leaves a request; a manager picks that request up in the admin panel.",
@@ -186,6 +196,59 @@ const SITE = {
       demo: ""
     },
     {
+      title: "Apartment Manager Bot",
+      status: "done",
+      context: {
+        uz: "2 kishilik jamoa · Dekabr 2026 · Telegram guruhining o'zida ishlaydi",
+        en: "Team of 2 · Dec 2026 · Runs inside a Telegram group",
+        ru: "Команда из 2 человек · декабрь 2026 · работает прямо в Telegram-группе"
+      },
+      short: {
+        uz: "Ijara kvartirada birga yashaydiganlar uchun Telegram bot: navbatchilik, umumiy xarajatlar va ovqat hisobi — hammasi bitta guruh ichida, serversiz.",
+        en: "A Telegram bot for flatmates: cleaning duty, shared expenses and meal accounting, all inside one group chat and without a server.",
+        ru: "Telegram-бот для соседей по съёмной квартире: дежурства, общие расходы и учёт еды — всё в одной группе и без сервера."
+      },
+      desc: {
+        uz: "Kvartirada birga yashaganda doim bir xil savollar chiqadi: bugun kim navbatchi, kim nima sotib oldi, kim kimga qancha qarzdor. Bot shu savollarni guruhning o'zida yopadi. Alohida server yo'q: butun ilova bitta Cloudflare Worker, ma'lumotlar Cloudflare D1 (SQLite) bazasida. Eslatmalar cron orqali o'zi yuboriladi, shuning uchun hech kim hech narsani eslab qolishi shart emas.",
+        en: "Living together raises the same questions every week: whose turn is it to clean, who bought what, who owes whom. The bot settles them in the group chat itself. There is no separate server: the whole app is a single Cloudflare Worker with Cloudflare D1 (SQLite) for storage, and cron triggers send the reminders, so nobody has to keep track.",
+        ru: "Когда живёшь вместе, каждую неделю возникают одни и те же вопросы: чья очередь убирать, кто что купил, кто кому сколько должен. Бот закрывает их прямо в групповом чате. Отдельного сервера нет: всё приложение — один Cloudflare Worker, данные в Cloudflare D1 (SQLite), а напоминания рассылает cron, поэтому держать это в голове не нужно."
+      },
+      highlights: [
+        { uz: "Navbatchilik: har kuni 19:30 da bot kim navbatchi ekanini eslatadi, 22:00 da keyingi odamdan tasdiq so'raydi va navbatni o'zi aylantiradi. Karma reytingi va jarimalar bor, navbatchilik qoidalari esa guruhda ovoz berib qabul qilinadi.",
+          en: "Duty rotation: at 19:30 the bot announces whose turn it is, at 22:00 it asks the next person to confirm, and it moves the queue on by itself. There is a karma rating and penalties, and the duty rules are adopted by a vote in the group.",
+          ru: "Дежурства: в 19:30 бот напоминает, чья очередь, в 22:00 просит подтверждение у следующего и сам передаёт очередь. Есть карма и штрафы, а правила дежурства принимаются голосованием в группе." },
+        { uz: "Xarajatlar: kim nima sotib olgani kiritiladi, bot kim kimga qancha qarzdorligini hisoblaydi. Pul butun so'mda saqlanadi va qoldiq shunday taqsimlanadiki, ulushlar yig'indisi summaga aniq teng chiqadi — yaxlitlashda bir tiyin ham yo'qolmaydi.",
+          en: "Expenses: you record who bought what and the bot works out who owes whom. Money is kept in whole so'm, and the remainder is distributed so the shares add up to exactly the total — nothing is lost to rounding.",
+          ru: "Расходы: вводится, кто что купил, а бот считает, кто кому сколько должен. Деньги хранятся в целых сумах, а остаток распределяется так, что сумма долей точно равна итогу — при округлении ничего не теряется." },
+        { uz: "Ovqat hisobi: oshpaz pishirgan taomni, kim yeganini va har kimning ulushini yozadi; har dushanba soat 10:00 da haftalik hisobot guruhga o'zi tushadi.",
+          en: "Meal accounting: the cook records the dish, who ate it and each person's share; every Monday at 10:00 a weekly report lands in the group on its own.",
+          ru: "Учёт еды: повар отмечает блюдо, кто его ел и долю каждого; каждый понедельник в 10:00 в группу сам приходит недельный отчёт." },
+        { uz: "Ma'lumotlar bazasi: 15 ta jadval uchta mustaqil qismda (navbatchilik, xarajatlar, ovqat). Har bir so'rov guruh raqami bo'yicha chegaralangan va parametrlangan, o'chirish esa «yumshoq» — tarix hech qachon yo'qolmaydi.",
+          en: "Database: 15 tables in three independent subsystems (duty, expenses, meals). Every query is scoped to the group id and parameterized, and deletes are soft, so history is never erased.",
+          ru: "База данных: 15 таблиц в трёх независимых подсистемах (дежурства, расходы, еда). Каждый запрос ограничен id группы и параметризован, а удаление мягкое — история никогда не теряется." },
+        { uz: "Testlar: 18 ta fayl, 150 dan ortiq test. Sof modullar to'g'ridan-to'g'ri tekshiriladi, baza bilan ishlaydigan qismlar esa Miniflare ichidagi haqiqiy D1 ustida ishlatib ko'riladi.",
+          en: "Tests: 18 files and more than 150 tests. Pure modules are checked directly, while the database code runs against a real D1 inside Miniflare.",
+          ru: "Тесты: 18 файлов и более 150 тестов. Чистые модули проверяются напрямую, а код базы работает на настоящей D1 внутри Miniflare." },
+        { uz: "Runtime bog'liqliklari yo'q: bot faqat standart Web API'larda yozilgan. Webhook so'rovlari vaqtga bog'liq bo'lmagan taqqoslash bilan tekshiriladi, foydalanuvchi yozgan har bir matn esa HTML uchun ekranlanadi.",
+          en: "No runtime dependencies: the bot is written against standard Web APIs only. Webhook requests are authenticated with timing-safe comparisons, and every user-supplied string is HTML-escaped.",
+          ru: "Никаких runtime-зависимостей: бот написан только на стандартных Web API. Запросы вебхука проверяются сравнением, устойчивым к атакам по времени, а каждая пользовательская строка экранируется для HTML." }
+      ],
+      /* Jamoa: sherikning ismi va LinkedIn havolasi kelgach, shu blok ochiladi.
+         Ro'yxatdagi har bir yozuv: { name, role: { uz, en, ru }, url } — url ixtiyoriy.
+      team: [
+        { name: "Murodulla Shonazarov",
+          role: { uz: "Ishlab chiqish", en: "Development", ru: "Разработка" },
+          url: "https://www.linkedin.com/in/murodulla-xamidullayevich-3547743a8/" },
+        { name: "…",
+          role: { uz: "…", en: "…", ru: "…" },
+          url: "https://www.linkedin.com/in/…" }
+      ],
+      */
+      tech: ["JavaScript", "Cloudflare Workers", "Cloudflare D1", "SQLite", "Telegram Bot API", "Cron triggers", "Miniflare", "node:test"],
+      github: "",
+      demo: ""
+    },
+    {
       title: "PurchaseManagerUZ",
       featured: true,
       status: "done",
@@ -193,6 +256,11 @@ const SITE = {
         uz: "Kompaniya xaridlarini boshqarish tizimi · Dasturlash 2 fanidan yakuniy loyiha · 3 kishilik jamoa · May 2026",
         en: "Company purchase management system · Final project for Programming 2 · Team of 3 · May 2026",
         ru: "Система управления закупками компании · итоговый проект по «Программированию 2» · команда из 3 человек · май 2026"
+      },
+      short: {
+        uz: "Kompaniya xaridlarini qog'ozdan bazaga ko'chiradigan Windows ilovasi: xodimlar, mahsulotlar, buyurtmalar va haftalik hisobot.",
+        en: "A Windows desktop app that moves company purchasing from paper to a database: staff, products, orders and a weekly report.",
+        ru: "Настольное приложение для Windows, которое переводит закупки компании с бумаги в базу: сотрудники, товары, заказы и недельный отчёт."
       },
       desc: {
         uz: "Kompaniyaning xarid jarayonini qog'ozdan raqamga o'tkazadigan Windows ilovasi. Xodimlar, mahsulotlar, buyurtmalar va haftalik hisobotlar bitta SQL Server bazasida saqlanadi, hammasi o'zbek tilidagi qulay oynalar orqali boshqariladi.",
@@ -320,7 +388,8 @@ const SITE = {
       projects: {
         title: "Loyihalar", sub: "Tugallangan, jarayondagi va rejadagi ishlar.",
         status: { done: "Tugallangan", progress: "Jarayonda", planned: "Rejada" },
-        code: "Kod", demo: "Ko'rish", features: "Imkoniyatlar"
+        code: "Kod", demo: "Ko'rish", features: "Imkoniyatlar",
+        more: "Batafsil", less: "Yopish", team: "Jamoa"
       },
       education: { title: "Ta'lim", sub: "O'qigan joylarim.", current: "hozir" },
       certificates: { title: "Sertifikatlar", sub: "Olgan sertifikatlarim. «Tekshirish» rasmiy sahifani ochadi.", view: "Tekshirish" },
@@ -359,7 +428,8 @@ const SITE = {
       projects: {
         title: "Projects", sub: "Finished, in-progress and planned work.",
         status: { done: "Completed", progress: "In progress", planned: "Planned" },
-        code: "Code", demo: "View", features: "Features"
+        code: "Code", demo: "View", features: "Features",
+        more: "Read more", less: "Close", team: "Team"
       },
       education: { title: "Education", sub: "Where I have studied.", current: "now" },
       certificates: { title: "Certificates", sub: "Certificates I have earned. “Verify” opens the official page.", view: "Verify" },
@@ -398,7 +468,8 @@ const SITE = {
       projects: {
         title: "Проекты", sub: "Завершённые, текущие и запланированные работы.",
         status: { done: "Завершён", progress: "В работе", planned: "В планах" },
-        code: "Код", demo: "Смотреть", features: "Возможности"
+        code: "Код", demo: "Смотреть", features: "Возможности",
+        more: "Подробнее", less: "Свернуть", team: "Команда"
       },
       education: { title: "Образование", sub: "Где я учился.", current: "сейчас" },
       certificates: { title: "Сертификаты", sub: "Полученные сертификаты. «Проверить» открывает официальную страницу.", view: "Проверить" },

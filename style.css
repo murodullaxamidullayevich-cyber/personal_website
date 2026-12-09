@@ -694,3 +694,40 @@ h3 {
 }
 
 ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- Loyiha kartochkasi: qisqa tanishtiruv va "Batafsil" ----------
+   .project va .project-text — ustunli flex, shuning uchun bu yerdagi
+   elementlar cho'zilib ketmasligi uchun flex/align-self qayta beriladi. */
+.project .project-lead {
+  flex: 0;
+  color: var(--fg);
+  font-size: 15.5px;
+}
+.project .project-details {
+  flex: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.project > .more-btn,
+.project-text > .more-btn {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+/* Jamoa bo'lib qilingan loyihalar: ishtirokchilar qatori */
+.project .project-team {
+  flex: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.project-team .team-label {
+  font: 500 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.project-team a { color: var(--accent); text-decoration: none; }
+.project-team a:hover { text-decoration: underline; }
+.project-team .team-name { color: var(--fg); }
+.project-team .team-role { color: var(--muted); }

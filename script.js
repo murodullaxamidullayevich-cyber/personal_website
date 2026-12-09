@@ -97,21 +97,59 @@ function renderSkills() {
   ));
 }
 
+/* ---------- Loyiha kartochkasi: "Batafsil" ----------
+   Kartochka yopiq turganda faqat qisqa tanishtiruv ko'rinadi; to'liq tavsif va
+   imkoniyatlar ro'yxati tugma bosilganda ochiladi. Shu tarzda sahifa matnga
+   to'lib ketmaydi, lekin hech qanday ma'lumot yo'qolmaydi.                     */
+function projectDetails(key, nodes) {
+  const open = expanded.has(key);
+  const box = el("div", { class: "project-details", id: "details-" + key, hidden: !open || null }, nodes);
+  const btn = el("button", {
+    type: "button", class: "more-btn", id: "more-" + key,
+    "aria-expanded": String(open), "aria-controls": "details-" + key
+  },
+    el("span", { class: "more-icon", "aria-hidden": "true" }, open ? "−" : "+"),
+    open ? t("projects.less") : t("projects.more")
+  );
+  btn.addEventListener("click", () => {
+    if (expanded.has(key)) expanded.delete(key); else expanded.add(key);
+    renderProjects();
+    const again = $("more-" + key);
+    if (again) again.focus({ preventScroll: true });
+  });
+  return [box, btn];
+}
+
+/* Jamoa bo'lib qilingan loyihalarda ishtirokchilar qatori */
+function renderTeam(team) {
+  const parts = [];
+  team.forEach((m, i) => {
+    if (i) parts.push(" · ");
+    parts.push(m.url
+      ? el("a", { href: m.url, target: "_blank", rel: "noopener" }, m.name + " ↗")
+      : el("span", { class: "team-name" }, m.name));
+    if (m.role) parts.push(el("span", { class: "team-role" }, " — " + tr(m.role)));
+  });
+  return el("p", { class: "project-team" },
+    el("span", { class: "team-label" }, t("projects.team") + ": "), parts);
+}
+
 function renderProjects() {
   $("projects-list").replaceChildren(...SITE.projects.map((p, idx) => {
     const links = [];
     if (p.github) links.push(el("a", { href: p.github, target: "_blank", rel: "noopener" }, t("projects.code") + " ↗"));
     if (p.demo) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener" }, t("projects.demo") + " ↗"));
 
-    let highlights = null;
-    if (p.highlights) {
-      const items = p.highlights.map((h) => el("li", {}, tr(h)));
-      highlights = el("div", { class: "highlights" },
+    /* short bo'lsa — u ko'rinib turadi, to'liq tavsif tugma ostida.
+       short bo'lmasa — tavsifning o'zi ko'rinadi.                              */
+    const hidden = [];
+    if (p.short) hidden.push(el("p", { class: "project-desc" }, tr(p.desc)));
+    if (p.highlights) hidden.push(
+      el("div", { class: "highlights" },
         el("h4", {}, t("projects.features")),
-        el("ul", {}, items),
-        moreToggle("hl-" + idx, items, SITE.limits.highlights, renderProjects)
-      );
-    }
+        el("ul", {}, p.highlights.map((h) => el("li", {}, tr(h))))
+      )
+    );
 
     const body = [
       el("div", { class: "project-head" },
@@ -119,8 +157,9 @@ function renderProjects() {
         el("span", { class: "status s-" + p.status }, t("projects.status." + p.status))
       ),
       p.context ? el("p", { class: "project-context" }, tr(p.context)) : null,
-      el("p", { class: "project-desc" }, tr(p.desc)),
-      highlights,
+      el("p", { class: "project-lead" }, tr(p.short || p.desc)),
+      ...(hidden.length ? projectDetails("pr-" + idx, hidden) : []),
+      p.team ? renderTeam(p.team) : null,
       el("ul", { class: "tags small" }, p.tech.map((x) => el("li", {}, x))),
       links.length ? el("div", { class: "project-links" }, links) : null
     ];

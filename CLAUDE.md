@@ -24,7 +24,12 @@ Framework yo'q, build yo'q: oddiy statik HTML/CSS/JS. Lokal ko'rish uchun `index
 ## Qoidalar
 - Kontent o'zgarishi faqat `data.js` da. Har bir matn `{ uz, en, ru }` ko'rinishida, uchala tilda yoziladi.
 - Egasi rus tilini bilmaydi: "Tillar" faktida faqat o'zbek va ingliz. Saytning RU interfeysi tashrif buyuruvchilar uchun qoladi.
-- Ro'yxat chegaralari `SITE.limits` da (highlights 3, certificates 4, education 3).
+- Ro'yxat chegaralari `SITE.limits` da (certificates 4, education 3).
+- **Loyiha kartochkasi ikki qatlamli**: `short` (1 jumla) doim ko'rinadi, `desc` va `highlights`
+  esa "Batafsil" tugmasi ostida yopiq turadi. Yangi loyihaga albatta `short` yoziladi —
+  bo'lmasa `desc` ochiq qoladi va sahifa matnga to'lib ketadi.
+- Jamoa bo'lib qilingan loyihada ixtiyoriy `team: [{ name, role: {uz,en,ru}, url }]` maydoni bor;
+  u kartochkada "Jamoa" qatori bo'lib chiqadi. Boshqa odamning havolasi — faqat uning ruxsati bilan.
 - Yangi sertifikat/ta'lim yozuvlari ro'yxat **tepasiga** qo'shiladi.
 - **Shaxsiy ma'lumot chiqarilmaydi**: JSHSHR, pasport raqami va shu kabilar saytga, kodga yoki commitga tushmaydi. Milliy sertifikatlar (BMBA) PDF'i va QR havolasi ichida JSHSHR bor — ular qo'yilmaydi, faqat natija va sertifikat raqami yoziladi.
 - PurchaseManagerUZ kodi ochiq qilinmaydi (kurs ishi, 3 kishilik jamoa) — faqat tavsif va skrinshotlar.
@@ -32,7 +37,10 @@ Framework yo'q, build yo'q: oddiy statik HTML/CSS/JS. Lokal ko'rish uchun `index
 
 ## Holat (2026-yil 10-dekabr)
 - Bo'limlar: Hero, Men haqimda, Ko'nikmalar, Loyihalar, Ta'lim, Sertifikatlar, Yutuqlar (bo'sh — yashirin), Aloqa, Fikr qoldirish.
-- Loyihalar (shu tartibda): AI agent, AvtoSalon, PurchaseManagerUZ, Shaxsiy sayt.
+- Loyihalar (shu tartibda): AI agent, AvtoSalon, Apartment Manager Bot, PurchaseManagerUZ, Shaxsiy sayt.
+- **Apartment Manager Bot** (`D:\A.Manager_bot\apartment-manager-bot-source`) qo'shildi: Cloudflare
+  Worker + D1 da ishlaydigan Telegram bot, rasmsiz kartochka. Repo private, shuning uchun `github: ""`.
+  `team` bloki data.js da izohga olingan — sherikning ismi va LinkedIn havolasi kelgach ochiladi.
 - **AvtoSalon** (`D:\Avtosalon(web)`, Next.js 16 + MySQL) qo'shildi: `featured: true`, 4 ta skrinshot
   `images/avtosalon/` da. Skrinshotlar headless Chrome bilan olingan (`--window-size=1440,900`),
   Next.js dev belgisi chap pastdan o'chirilgan, 1100px enggacha kichraytirilib webp'ga o'girilgan.
@@ -49,8 +57,12 @@ Framework yo'q, build yo'q: oddiy statik HTML/CSS/JS. Lokal ko'rish uchun `index
 - AI agent kartochkasi `featured: false`: `images/ai-agent/{fact,subtitles,tip}.webp` hali repoga yuklanmagan.
   Yuklangach `featured: true` qilinadi (tik/portret galereya tayyor).
 - CV tugmasi "tez orada" holatida — PDF tayyor bo'lsa ulanadi.
-- Keyingi g'oyalar: "weekly routine" loyihasi (egasidan ma'lumot kutilmoqda), AvtoSalon admin panel
-  skrinshoti, Apartment Manager Bot (`D:\A.Manager_bot`) kartochkasi, CV PDF, AI agent rasmlari.
+- **Kutilayotgan ma'lumotlar**: (1) "weekly routine" loyihasi — Google Sheets jadvali
+  (`docs.google.com/spreadsheets/d/1GeshB9Jqjji0koyUKA3ckQ63cbpuV_n5tsASLRhqsmA`), hozircha yopiq,
+  egasi "Anyone with the link → Viewer" qilishi kerak; (2) Apartment Manager Bot sherigining
+  ism-familiyasi va LinkedIn havolasi.
+- Keyingi g'oyalar: AvtoSalon admin panel skrinshoti (login kerak), CV PDF, AI agent rasmlari,
+  yangi sertifikat va yutuqlar.
 
 ## Lokal ko'rish
 `D:\Projects\.claude\launch.json` da ikki server bor: `site` (bu sayt, 5500-port,
