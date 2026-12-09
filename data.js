@@ -197,7 +197,7 @@ const SITE = {
     },
     {
       title: "Apartment Manager Bot",
-      status: "done",
+      status: "progress",
       context: {
         uz: "2 kishilik jamoa · Dekabr 2026 · Telegram guruhining o'zida ishlaydi",
         en: "Team of 2 · Dec 2026 · Runs inside a Telegram group",
@@ -233,17 +233,11 @@ const SITE = {
           en: "No runtime dependencies: the bot is written against standard Web APIs only. Webhook requests are authenticated with timing-safe comparisons, and every user-supplied string is HTML-escaped.",
           ru: "Никаких runtime-зависимостей: бот написан только на стандартных Web API. Запросы вебхука проверяются сравнением, устойчивым к атакам по времени, а каждая пользовательская строка экранируется для HTML." }
       ],
-      /* Jamoa: sherikning ismi va LinkedIn havolasi kelgach, shu blok ochiladi.
-         Ro'yxatdagi har bir yozuv: { name, role: { uz, en, ru }, url } — url ixtiyoriy.
+      /* Jamoa: ikkalasining LinkedIn sahifasi. Havola egasining roziligi bilan qo'yilgan. */
       team: [
-        { name: "Murodulla Shonazarov",
-          role: { uz: "Ishlab chiqish", en: "Development", ru: "Разработка" },
-          url: "https://www.linkedin.com/in/murodulla-xamidullayevich-3547743a8/" },
-        { name: "…",
-          role: { uz: "…", en: "…", ru: "…" },
-          url: "https://www.linkedin.com/in/…" }
+        { name: "Murodulla Shonazarov", url: "https://www.linkedin.com/in/murodulla-xamidullayevich-3547743a8/" },
+        { name: "Hasan Pulatov", url: "https://www.linkedin.com/in/hasan-pulatov-837950219/" }
       ],
-      */
       tech: ["JavaScript", "Cloudflare Workers", "Cloudflare D1", "SQLite", "Telegram Bot API", "Cron triggers", "Miniflare", "node:test"],
       github: "",
       demo: ""
@@ -406,8 +400,7 @@ const SITE = {
         empty: "Xabar maydonini to'ldiring.",
         fail: "Yuborib bo'lmadi. Qayta urinib ko'ring yoki «Telegram orqali yozish» tugmasidan foydalaning.",
         tgIntro: "Salom! Saytingizdan yozyapman."
-      },
-      footer: { made: "Toshkentda yaratildi" }
+      }
     },
     en: {
       nav: { about: "About", skills: "Skills", projects: "Projects", education: "Education", certificates: "Certificates", contact: "Contact", feedback: "Feedback" },
@@ -446,8 +439,7 @@ const SITE = {
         empty: "Please write a message.",
         fail: "Couldn't send it. Try again or use “Write on Telegram”.",
         tgIntro: "Hi! I'm writing from your website."
-      },
-      footer: { made: "Made in Tashkent" }
+      }
     },
     ru: {
       nav: { about: "Обо мне", skills: "Навыки", projects: "Проекты", education: "Образование", certificates: "Сертификаты", contact: "Контакты", feedback: "Отзыв" },
@@ -486,8 +478,7 @@ const SITE = {
         empty: "Напишите сообщение.",
         fail: "Не удалось отправить. Попробуйте ещё раз или нажмите «Написать в Telegram».",
         tgIntro: "Здравствуйте! Пишу с вашего сайта."
-      },
-      footer: { made: "Сделано в Ташкенте" }
+      }
     }
   }
 };
